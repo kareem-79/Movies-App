@@ -1,48 +1,62 @@
 import 'dart:math';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movies/features/mainLayout/home/data/models/movie.dart';
-import 'package:movies/features/mainLayout/home/repositories_interface/movies_category_based_repo.dart';
 import 'package:movies/features/mainLayout/home/repositories_interface/repository_interface.dart';
 
 class MoviesListViewModel extends Cubit<MoviesListState> {
-  MoviesListViewModel({required this.moviesRepository,}) : super(InitialState());
+  MoviesListViewModel({required this.moviesRepository}) : super(InitialState());
+
   final MoviesRepository moviesRepository;
-   List<String> categories=[];
-   List<String> homeSections=[];
+
+  List<String> categories = [];
+  List<String> homeSections = [];
   final random = Random();
+
 
   getMoviesList() async {
     emit(MoviesListLoading());
     var result = await moviesRepository.getMoviesList();
     result.fold(
-      (message) {
+          (message) {
         emit(MoviesListError(errorMessage: message));
       },
-      (moviesList) {
-       List<String> categoriesNames=getAllCategoriesName(moviesList);
-       List<String> sectionsForHome=pickRandomSections(categoriesNames, 3);
-       homeSections=sectionsForHome;
-       categories=categoriesNames;
+          (moviesList) {
+        List<String> categoriesNames = getAllCategoriesName(moviesList);
+        List<String> sectionsForHome = pickRandomSections(categoriesNames, 3);
+        homeSections = sectionsForHome;
+        categories = categoriesNames;
+
         emit(
           MoviesListLoadedSuccessfully(
-              movies: moviesList,
-              selectedIndex: 0,
+            movies: moviesList,
+            selectedIndex: 0,
             categories: categoriesNames,
-            sections: sectionsForHome
-
-
+            sections: sectionsForHome,
           ),
         );
       },
     );
   }
 
-  List<String> pickRandomSections(List<String> categories,int count){
-    final copyList=categories;
+  Future<void> searchMovies(String query) async {
+    emit(MoviesSearchLoading());
+    final result = await moviesRepository.searchMovies(query);
+
+    result.fold(
+          (error) {
+        emit(MoviesSearchError(errorMessage: error));
+      },
+          (moviesList) {
+        emit(MoviesSearchLoadedSuccessfully(movies: moviesList));
+      },
+    );
+  }
+
+
+  List<String> pickRandomSections(List<String> categories, int count) {
+    final copyList = List<String>.from(categories);
     copyList.shuffle(random);
     return copyList.take(count).toList();
-
   }
 
   void refreshSectionsForHome() {
@@ -58,20 +72,15 @@ class MoviesListViewModel extends Cubit<MoviesListState> {
     }
   }
 
-  List<String> getAllCategoriesName(List<Movie> movies){
-    Set<String> genres={};
-    movies.forEach((movie){
-      movie.genres?.forEach((genre){
+  List<String> getAllCategoriesName(List<Movie> movies) {
+    Set<String> genres = {};
+    movies.forEach((movie) {
+      movie.genres?.forEach((genre) {
         genres.add(genre);
       });
-
     });
     return genres.toList();
   }
-
-
-
-
 
   void changeBackGroundImage(int newIndex) {
     final currentState = state;
@@ -81,6 +90,7 @@ class MoviesListViewModel extends Cubit<MoviesListState> {
     }
   }
 }
+
 
 class MoviesListState {}
 
@@ -99,34 +109,36 @@ class MoviesListLoadedSuccessfully extends MoviesListState {
   final List<String> categories;
   final List<String> sections;
 
-
   MoviesListLoadedSuccessfully({
     required this.movies,
     this.selectedIndex = 0,
     required this.categories,
-    required this.sections
-
-
+    required this.sections,
   });
 
   MoviesListLoadedSuccessfully copyWith({
     List<Movie>? movies,
     int? selectedIndex,
     List<String>? genres,
-    List<String>? sections
+    List<String>? sections,
   }) {
     return MoviesListLoadedSuccessfully(
       movies: movies ?? this.movies,
       selectedIndex: selectedIndex ?? this.selectedIndex,
-      categories: genres?? this.categories,
-      sections: sections?? this.sections
-
+      categories: genres ?? this.categories,
+      sections: sections ?? this.sections,
     );
   }
 }
 
+class MoviesSearchLoading extends MoviesListState {}
 
+class MoviesSearchError extends MoviesListState {
+  final String errorMessage;
+  MoviesSearchError({required this.errorMessage});
+}
 
-
-
-
+class MoviesSearchLoadedSuccessfully extends MoviesListState {
+  final List<Movie> movies;
+  MoviesSearchLoadedSuccessfully({required this.movies});
+}

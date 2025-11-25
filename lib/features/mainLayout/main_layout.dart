@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movies/core/resources/assets_manager.dart';
 import 'package:movies/core/resources/colors_manager.dart';
 import 'package:movies/features/mainLayout/home/data/api/api_service.dart';
@@ -26,12 +27,25 @@ class _MainLayoutState extends State<MainLayout> {
   int selectedIndex = 0;
   List<Widget> tabs = [
     BlocProvider(
-        create: (context)=>MoviesListViewModel(
-      moviesRepository:
-      MoviesListRepositoryImpl(moviesListDataSource: MoviesListApiDataSource(apiService: APIService())),
+      create: (context) => MoviesListViewModel(
+        moviesRepository: MoviesListRepositoryImpl(
+          moviesListDataSource: MoviesListApiDataSource(
+            apiService: APIService(),
+          ),
+        ),
+      ),
+      child: HomeScreen(),
     ),
-    child: HomeScreen()),
-    SearchScreen(),
+    BlocProvider(
+      create: (context) => MoviesListViewModel(
+        moviesRepository: MoviesListRepositoryImpl(
+          moviesListDataSource: MoviesListApiDataSource(
+            apiService: APIService(),
+          ),
+        ),
+      ),
+      child: MoviesSearchScreen(),
+    ),
     BrowseScreen(),
     ProfileScreen(),
   ];
@@ -39,49 +53,60 @@ class _MainLayoutState extends State<MainLayout> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body:tabs[selectedIndex],
+      extendBody: true,
+      body: tabs[selectedIndex],
       bottomNavigationBar: _buildBottomNavigationBar(),
     );
   }
 
   Widget _buildBottomNavigationBar() {
-    return BottomNavigationBar(
-      currentIndex: selectedIndex,
-      onTap: _onTab,
-      items: [
-        BottomNavigationBarItem(
-          icon: Image.asset(ImageAssets.homeIcon),
-          label: "Home",
-          activeIcon: Image.asset(
-            ImageAssets.homeIcon,
-            color: ColorsManager.yellow,
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.all(8.sp),
+        child: ClipRRect(
+          clipBehavior: Clip.antiAlias,
+          borderRadius: BorderRadiusGeometry.circular(20.r),
+          child: BottomNavigationBar(
+            elevation: 0,
+            currentIndex: selectedIndex,
+            onTap: _onTab,
+            items: [
+              BottomNavigationBarItem(
+                icon: Image.asset(ImageAssets.homeIcon),
+                label: "Home",
+                activeIcon: Image.asset(
+                  ImageAssets.homeIcon,
+                  color: ColorsManager.yellow,
+                ),
+              ),
+              BottomNavigationBarItem(
+                icon: Image.asset(ImageAssets.searchIcon),
+                label: "Search",
+                activeIcon: Image.asset(
+                  ImageAssets.searchIcon,
+                  color: ColorsManager.yellow,
+                ),
+              ),
+              BottomNavigationBarItem(
+                icon: Image.asset(ImageAssets.browseIcon),
+                label: "Browse",
+                activeIcon: Image.asset(
+                  ImageAssets.browseIcon,
+                  color: ColorsManager.yellow,
+                ),
+              ),
+              BottomNavigationBarItem(
+                icon: Image.asset(ImageAssets.profileIcon),
+                label: "Profile",
+                activeIcon: Image.asset(
+                  ImageAssets.profileIcon,
+                  color: ColorsManager.yellow,
+                ),
+              ),
+            ],
           ),
         ),
-        BottomNavigationBarItem(
-          icon: Image.asset(ImageAssets.searchIcon),
-          label: "Search",
-          activeIcon: Image.asset(
-            ImageAssets.searchIcon,
-            color: ColorsManager.yellow,
-          ),
-        ),
-        BottomNavigationBarItem(
-          icon: Image.asset(ImageAssets.browseIcon),
-          label: "Browse",
-          activeIcon: Image.asset(
-            ImageAssets.browseIcon,
-            color: ColorsManager.yellow,
-          ),
-        ),
-        BottomNavigationBarItem(
-          icon: Image.asset(ImageAssets.profileIcon),
-          label: "Profile",
-          activeIcon: Image.asset(
-            ImageAssets.profileIcon,
-            color: ColorsManager.yellow,
-          ),
-        ),
-      ],
+      ),
     );
   }
 

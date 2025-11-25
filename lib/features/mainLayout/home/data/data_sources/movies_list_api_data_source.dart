@@ -11,4 +11,10 @@ class MoviesListApiDataSource implements MoviesListDataSource{
     return apiService.getMoviesList();
   }
 
+  @override
+  Future<Either<String, List<Movie>>> searchMovies(String query) {
+    return apiService.searchMovies(query);
+  }
+
+
 }

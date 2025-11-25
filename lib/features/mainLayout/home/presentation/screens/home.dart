@@ -33,6 +33,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    TextTheme textTheme = Theme.of(context).textTheme;
     return Center(
       child: Stack(
         children: [
@@ -78,7 +79,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Image.asset(ImageAssets.availableNow),
-
                   BlocBuilder<MoviesListViewModel, MoviesListState>(
                     builder: (context, state) {
                       if (state is MoviesListLoading) {
@@ -87,7 +87,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       if (state is MoviesListLoadedSuccessfully) {
                         return InkWell(
                           onTap: (){
-
                             Navigation.goToMovieDetails(context,state.movies[state.selectedIndex]);
                           },
                           child: CarouselSlider(
@@ -132,31 +131,34 @@ class _HomeScreenState extends State<HomeScreen> {
                         if(state is MoviesListLoadedSuccessfully){
                           final allMovies=state.movies;
                           final currentSection=state.sections;
-                          return Column(
-                            children: currentSection.map((sectionName){
-                              List<Movie> filteredMovie=allMovies.where((movie)=>(movie.genres?? []).contains(sectionName)).toList();
-                              return Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(sectionName,style: TextStyle(fontSize: 16.sp,color: ColorsManager.white),),
-                                  SizedBox(height: 12.h,),
-                                  SizedBox(height: 220.h,
-                                    child: ListView.separated(
-                                      scrollDirection:Axis.horizontal,
+                          return Padding(
+                            padding: EdgeInsets.all(8.sp),
+                            child: Column(
+                              children: currentSection.map((sectionName){
+                                List<Movie> filteredMovie=allMovies.where((movie)=>(movie.genres?? []).contains(sectionName)).toList();
+                                return Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(sectionName,style: textTheme.bodyMedium),
+                                    SizedBox(height: 12.h,),
+                                    SizedBox(height: 220.h,
+                                      child: ListView.separated(
+                                        scrollDirection:Axis.horizontal,
 
-                                        itemBuilder: (context,index){
-                                          return ClipRRect(
-                                            borderRadius: BorderRadius.circular(20.r),
-                                            child: Image.network(filteredMovie[index].mediumCoverImage??""),
-                                          );
-                                        },
-                                        separatorBuilder: (context,index)=>SizedBox(width: 10.w,),
-                                        itemCount: filteredMovie.length),
+                                          itemBuilder: (context,index){
+                                            return ClipRRect(
+                                              borderRadius: BorderRadius.circular(20.r),
+                                              child: Image.network(filteredMovie[index].mediumCoverImage??""),
+                                            );
+                                          },
+                                          separatorBuilder: (context,index)=>SizedBox(width: 10.w,),
+                                          itemCount: filteredMovie.length),
 
-                                  )
-                                ],
-                              );
-                            }).toList()
+                                    )
+                                  ],
+                                );
+                              }).toList()
+                            ),
                           );
 
 

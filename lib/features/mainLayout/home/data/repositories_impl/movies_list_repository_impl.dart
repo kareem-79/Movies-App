@@ -11,4 +11,10 @@ class MoviesListRepositoryImpl implements MoviesRepository{
     return moviesListDataSource.getMoviesList();
   }
 
+  @override
+  Future<Either<String, List<Movie>>> searchMovies(String query) {
+    return moviesListDataSource.searchMovies(query);
+
+  }
+
 }
