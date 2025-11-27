@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:movies/core/resources/assets_manager.dart';
 import 'package:movies/core/resources/colors_manager.dart';
+import 'package:movies/core/widget/custom_text_field.dart';
 import 'package:movies/features/mainLayout/home/presentation/movies_list_view_model/movies_list_veiw_model.dart';
 import 'package:movies/features/mainLayout/home/presentation/widgets/movie_item.dart';
 
@@ -27,30 +28,15 @@ class _MoviesSearchScreenState extends State<MoviesSearchScreen> {
           children: [
             Padding(
               padding: const EdgeInsets.all(12),
-              child: TextField(
-                cursorColor: ColorsManager.white,
-                style: GoogleFonts.roboto(
-                  fontSize: 20.sp,
-                  color: ColorsManager.white,
-                ),
-                decoration: InputDecoration(
-                  hintText: "Search…",
-                  prefixIcon: Image.asset(ImageAssets.searchIcon),
-                  filled: true,
-                  fillColor: ColorsManager.gray,
-
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16.r),
-                    borderSide: BorderSide.none,
-                  ),
-                ),
+              child: CustomTextField(
+                prefixIcon: Image.asset(ImageAssets.searchIcon),
+                hint: "Search..",
                 onChanged: (value) {
                   query = value;
                   if (value.isNotEmpty) {
                     context.read<MoviesListViewModel>().searchMovies(value);
                   }
                 },
-                onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
               ),
             ),
 

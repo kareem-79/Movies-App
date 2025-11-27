@@ -6,6 +6,14 @@ import 'package:movies/core/resources/colors_manager.dart';
 class ThemeManager {
   static final ThemeData dark = ThemeData(
     scaffoldBackgroundColor: ColorsManager.black,
+    appBarTheme: AppBarTheme(
+      backgroundColor: Colors.transparent,
+      centerTitle: true,
+      actionsIconTheme: IconThemeData(color: ColorsManager.yellow),
+      iconTheme: IconThemeData(color: ColorsManager.yellow),
+      elevation: 0,
+      titleTextStyle: GoogleFonts.roboto(fontSize: 16.sp,color: ColorsManager.yellow)
+    ),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       showSelectedLabels: false,
       showUnselectedLabels: false,
@@ -29,6 +37,12 @@ class ThemeManager {
         fontSize: 20.sp,
         color: ColorsManager.black,
       ),
+      headlineSmall: GoogleFonts.roboto(
+        fontSize: 16,
+        decoration: TextDecoration.underline,
+        decorationColor: ColorsManager.white,
+        color: Colors.white,
+      )
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,

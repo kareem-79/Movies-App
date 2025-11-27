@@ -4,6 +4,7 @@ import 'package:movies/core/resources/assets_manager.dart';
 import 'package:movies/core/resources/colors_manager.dart';
 import 'package:movies/features/mainLayout/profile/presentation/widget/custom_tap_bar.dart';
 import '../../data/model/category_model.dart';
+import 'edit_profile.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -13,8 +14,12 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+  String userAvatar = ImageAssets.profileImage3;
+  String userName = "Kareem Mohamed";
+
+
+
   late CategoryModel selectedCategory = CategoryModel.category(context)[0];
-  int selectedCategoryIndex = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +44,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ClipRRect(
                       borderRadius: BorderRadius.circular(59.r),
                       child: Image.asset(
-                        ImageAssets.profileImage3,
+                        userAvatar,
                         width: 118.w,
                         height: 118.h,
                         fit: BoxFit.cover,
@@ -60,23 +65,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ],
                 ),
                 SizedBox(height: 15.h),
-                Text("Kareem Mohamed", style: textTheme.bodyMedium),
+                Text(userName, style: textTheme.bodyMedium),
                 SizedBox(height: 24.h),
                 Row(
                   children: [
-                    Container(
-                      alignment: Alignment.center,
-                      width: 236.w,
-                      height: 56.h,
-                      decoration: BoxDecoration(
-                        color: ColorsManager.yellow,
-                        borderRadius: BorderRadius.circular(16.r),
-                      ),
-                      child: Text(
-                        "Edit Profile",
-                        style: textTheme.titleMedium?.copyWith(
-                          color: ColorsManager.black,
-                          fontWeight: FontWeight.bold,
+                    GestureDetector(
+                      onTap: _openEditProfile,
+                      child: Container(
+                        alignment: Alignment.center,
+                        width: 236.w,
+                        height: 56.h,
+                        decoration: BoxDecoration(
+                          color: ColorsManager.yellow,
+                          borderRadius: BorderRadius.circular(16.r),
+                        ),
+                        child: Text(
+                          "Edit Profile",
+                          style: textTheme.titleMedium?.copyWith(
+                            color: ColorsManager.black,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ),
@@ -92,12 +100,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(
-                            "Exit",
-                            style: textTheme.titleMedium?.copyWith(
-                              color: ColorsManager.white,
-                            ),
-                          ),
+                          Text("Exit", style: textTheme.titleMedium?.copyWith(color: ColorsManager.white)),
                           SizedBox(width: 8.w),
                           const Icon(Icons.exit_to_app, color: Colors.white),
                         ],
@@ -108,11 +111,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 SizedBox(height: 10.h),
                 Expanded(
                   child: CustomTapBar(
-                    onCategoryItemSelected: (category) {
-                      setState(() {
-                        selectedCategory = category;
-                      });
-                    },
+                    onCategoryItemSelected: (category) => setState(() => selectedCategory = category),
                     categories: CategoryModel.category(context),
                     selectedBgColor: Colors.transparent,
                     selectedFgColor: ColorsManager.yellow,
@@ -128,5 +127,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ],
       ),
     );
+  }
+  Future<void> _openEditProfile() async {
+    final result = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => EditProfile(
+          currentAvatar: userAvatar,
+          currentName: userName,
+        ),
+      ),
+    );
+
+    if (result is Map<String, String>) {
+      setState(() {
+        userAvatar = result['avatar'] ?? userAvatar;
+        userName = result['name'] ?? userName;
+      });
+    }
   }
 }

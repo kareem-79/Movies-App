@@ -82,7 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   BlocBuilder<MoviesListViewModel, MoviesListState>(
                     builder: (context, state) {
                       if (state is MoviesListLoading) {
-                        return CircularProgressIndicator();
+                        return CircularProgressIndicator(color: ColorsManager.white,);
                       }
                       if (state is MoviesListLoadedSuccessfully) {
                         return InkWell(
@@ -123,7 +123,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   BlocBuilder<MoviesListViewModel,MoviesListState>(
                       builder: (context,state){
                         if(state is MoviesListLoading){
-                          return const Center(child: CircularProgressIndicator(),);
+                          return const Center(child: CircularProgressIndicator(color: ColorsManager.white),);
                         }
                         if(state is MoviesListError){
                           return Text(state.errorMessage,style: TextStyle(color: ColorsManager.white),);

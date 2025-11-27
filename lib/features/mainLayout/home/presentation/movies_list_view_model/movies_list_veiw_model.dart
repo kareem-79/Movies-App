@@ -41,7 +41,6 @@ class MoviesListViewModel extends Cubit<MoviesListState> {
   Future<void> searchMovies(String query) async {
     emit(MoviesSearchLoading());
     final result = await moviesRepository.searchMovies(query);
-
     result.fold(
           (error) {
         emit(MoviesSearchError(errorMessage: error));
