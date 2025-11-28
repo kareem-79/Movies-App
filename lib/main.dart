@@ -17,7 +17,7 @@ class MoviesApp extends StatelessWidget {
       minTextAdapt: true,
       builder: (context, child) => MaterialApp(
         debugShowCheckedModeBanner: false,
-        initialRoute: RoutesManager.mainLayout,
+        initialRoute: RoutesManager.explore,
         onGenerateRoute: RoutesManager.getRoute,
         theme: ThemeManager.dark,
         darkTheme: ThemeManager.dark,

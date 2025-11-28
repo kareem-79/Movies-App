@@ -4,13 +4,17 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class CustomElevatedButton extends StatelessWidget {
   final Color? backgroundColor;
   final Color? fontsColor;
+  final Color? borderSideColor;
   final String text;
   final void Function()? onPressed;
 
   const CustomElevatedButton({
     super.key,
     required this.backgroundColor,
-    required this.text, this.onPressed,required this.fontsColor,
+    required this.text,
+    this.onPressed,
+    required this.fontsColor,
+    this.borderSideColor,
   });
 
   @override
@@ -20,10 +24,14 @@ class CustomElevatedButton extends StatelessWidget {
       style: ElevatedButton.styleFrom(
         backgroundColor: backgroundColor,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16.r),
+          side: BorderSide(color: borderSideColor ?? Colors.transparent),
+          borderRadius: BorderRadius.circular(12.r),
         ),
       ),
-      child: Text(text, style: TextStyle(color: fontsColor, fontSize: 18)),
+      child: Padding(
+        padding: const EdgeInsets.all(12.0),
+        child: Text(text, style: TextStyle(color: fontsColor, fontSize: 18)),
+      ),
     );
   }
 }

@@ -42,7 +42,11 @@ class ThemeManager {
         decoration: TextDecoration.underline,
         decorationColor: ColorsManager.white,
         color: Colors.white,
-      )
+      ),
+      headlineMedium: GoogleFonts.inter(
+        fontSize: 16.sp,
+        color: ColorsManager.white,
+      ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,

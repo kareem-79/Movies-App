@@ -16,5 +16,11 @@ class ImageAssets{
   static const String profileImage7="$base/gamer (7).png";
   static const String profileImage8="$base/gamer (8).png";
   static const String profileImage9="$base/gamer (9).png";
+  static const String onBoarding1="$base/onBoarder_1.png";
+  static const String onBoarding2="$base/onBoarder_2.png";
+  static const String onBoarding3="$base/onBoarder_3.png";
+  static const String onBoarding4="$base/onBoarder_4.png";
+  static const String onBoarding5="$base/onBoarder_5.png";
+  static const String onBoarding6="$base/onBoarder_6.png";
   static const String empty="$base/Empty 1.png";
 }
