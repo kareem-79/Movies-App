@@ -5,14 +5,14 @@ import 'package:google_fonts/google_fonts.dart';
 import '../resources/colors_manager.dart';
 
 class CustomTextField extends StatelessWidget {
-  final void Function(String)? onChanged;
+  final void Function(String)? onSubmit;
   final String hint;
   final Widget? prefixIcon;
   final TextEditingController? controller;
 
   const CustomTextField({
     super.key,
-    this.onChanged,
+    this.onSubmit,
     required this.hint,
     this.prefixIcon, this.controller,
   });
@@ -34,7 +34,7 @@ class CustomTextField extends StatelessWidget {
           borderSide: BorderSide.none,
         ),
       ),
-      onChanged: onChanged,
+      onSubmitted: onSubmit,
       onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
     );
   }

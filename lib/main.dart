@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movies/config/theme/theme_manager.dart';
 import 'package:movies/core/resources/routes_manager.dart';
+import 'core/prefs_manager/prefs_manager.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await PrefsManager.init();
   runApp(MoviesApp());
 }
 
@@ -17,7 +20,9 @@ class MoviesApp extends StatelessWidget {
       minTextAdapt: true,
       builder: (context, child) => MaterialApp(
         debugShowCheckedModeBanner: false,
-        initialRoute: RoutesManager.explore,
+        initialRoute: PrefsManager.checkEntering()
+            ? RoutesManager.mainLayout
+            : RoutesManager.exploreOnBoarding,
         onGenerateRoute: RoutesManager.getRoute,
         theme: ThemeManager.dark,
         darkTheme: ThemeManager.dark,

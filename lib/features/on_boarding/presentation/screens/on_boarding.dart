@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:movies/core/resources/assets_manager.dart';
 import 'package:movies/core/resources/routes_manager.dart';
-import 'package:movies/features/on_boarding/page_widget.dart';
+import 'package:movies/features/on_boarding/presentation/widget/page_widget.dart';
 
 class OnBoarding extends StatefulWidget {
   const OnBoarding({super.key});

@@ -23,4 +23,5 @@ class ImageAssets{
   static const String onBoarding5="$base/onBoarder_5.png";
   static const String onBoarding6="$base/onBoarder_6.png";
   static const String empty="$base/Empty 1.png";
+  static const String save="$base/save.png";
 }

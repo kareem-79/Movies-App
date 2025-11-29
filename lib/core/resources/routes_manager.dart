@@ -1,19 +1,17 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:movies/features/mainLayout/home/data/models/movie.dart';
-import 'package:movies/features/mainLayout/home/presentation/screens/home.dart';
 import 'package:movies/features/mainLayout/main_layout.dart';
 import 'package:movies/features/movie_details/%20presentation/screens/movie_details.dart';
-import 'package:movies/features/on_boarding/explore_onBoarding.dart';
+import 'package:movies/features/on_boarding/presentation/screens/explore_onBoarding.dart';
 
 import '../../features/mainLayout/profile/presentation/screens/edit_profile.dart';
-import '../../features/on_boarding/on_boarding.dart';
+import '../../features/on_boarding/presentation/screens/on_boarding.dart';
 
 abstract class RoutesManager {
   static const String mainLayout = "/mainLayout";
   static const String movieDetails = "/movieDetails";
   static const String editProfile = "/editProfile";
-  static const String explore = "/explore";
+  static const String exploreOnBoarding = "/exploreOnBoarding";
   static const String onboarding = "/onboarding";
 
   static Route? getRoute(RouteSettings settings) {
@@ -39,7 +37,7 @@ abstract class RoutesManager {
                 const EditProfile(currentAvatar: 'avatar', currentName: 'name'),
           );
         }
-        case explore:
+        case exploreOnBoarding:
         {
           return CupertinoPageRoute(builder: (context) => ExploreOnboarding());
         }
@@ -49,5 +47,6 @@ abstract class RoutesManager {
         }
 
     }
+    return null;
   }
 }

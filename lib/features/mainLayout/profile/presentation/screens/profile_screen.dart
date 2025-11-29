@@ -17,8 +17,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
   String userAvatar = ImageAssets.profileImage3;
   String userName = "Kareem Mohamed";
 
-
-
   late CategoryModel selectedCategory = CategoryModel.category(context)[0];
 
   @override
@@ -100,7 +98,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text("Exit", style: textTheme.titleMedium?.copyWith(color: ColorsManager.white)),
+                          Text(
+                            "Exit",
+                            style: textTheme.titleMedium?.copyWith(
+                              color: ColorsManager.white,
+                            ),
+                          ),
                           SizedBox(width: 8.w),
                           const Icon(Icons.exit_to_app, color: Colors.white),
                         ],
@@ -111,7 +114,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 SizedBox(height: 10.h),
                 Expanded(
                   child: CustomTapBar(
-                    onCategoryItemSelected: (category) => setState(() => selectedCategory = category),
+                    onCategoryItemSelected: (category) =>
+                        setState(() => selectedCategory = category),
                     categories: CategoryModel.category(context),
                     selectedBgColor: Colors.transparent,
                     selectedFgColor: ColorsManager.yellow,
@@ -128,14 +132,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
     );
   }
+
   Future<void> _openEditProfile() async {
     final result = await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => EditProfile(
-          currentAvatar: userAvatar,
-          currentName: userName,
-        ),
+        builder: (context) =>
+            EditProfile(currentAvatar: userAvatar, currentName: userName),
       ),
     );
 

@@ -26,9 +26,9 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     fetchData();
   }
-  fetchData()async{
-    await context.read<MoviesListViewModel>().getMoviesList();
 
+  fetchData() async {
+    await context.read<MoviesListViewModel>().getMoviesList();
   }
 
   @override
@@ -48,9 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   height: double.infinity,
                   decoration: BoxDecoration(
                     image: DecorationImage(
-                      image: NetworkImage(
-                        movie.largeCoverImage!,
-                      ),
+                      image: NetworkImage(movie.largeCoverImage!),
                       fit: BoxFit.cover,
                     ),
                   ),
@@ -82,12 +80,17 @@ class _HomeScreenState extends State<HomeScreen> {
                   BlocBuilder<MoviesListViewModel, MoviesListState>(
                     builder: (context, state) {
                       if (state is MoviesListLoading) {
-                        return CircularProgressIndicator(color: ColorsManager.white,);
+                        return CircularProgressIndicator(
+                          color: ColorsManager.white,
+                        );
                       }
                       if (state is MoviesListLoadedSuccessfully) {
                         return InkWell(
-                          onTap: (){
-                            Navigation.goToMovieDetails(context,state.movies[state.selectedIndex]);
+                          onTap: () {
+                            Navigation.goToMovieDetails(
+                              context,
+                              state.movies[state.selectedIndex],
+                            );
                           },
                           child: CarouselSlider(
                             options: CarouselOptions(
@@ -103,13 +106,12 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             items: List.generate(
                               state.movies.length,
-                                  (index) =>
-                                  MovieItem(movie: state.movies[index]),
+                              (index) => MovieItem(movie: state.movies[index]),
                             ),
                           ),
                         );
                       }
-                      if (state is MoviesListError){
+                      if (state is MoviesListError) {
                         return Text(state.errorMessage);
                       }
                       return Container(
@@ -120,53 +122,74 @@ class _HomeScreenState extends State<HomeScreen> {
                     },
                   ),
                   Image.asset(ImageAssets.watchNow, scale: 1.1),
-                  BlocBuilder<MoviesListViewModel,MoviesListState>(
-                      builder: (context,state){
-                        if(state is MoviesListLoading){
-                          return const Center(child: CircularProgressIndicator(color: ColorsManager.white),);
-                        }
-                        if(state is MoviesListError){
-                          return Text(state.errorMessage,style: TextStyle(color: ColorsManager.white),);
-                        }
-                        if(state is MoviesListLoadedSuccessfully){
-                          final allMovies=state.movies;
-                          final currentSection=state.sections;
-                          return Padding(
-                            padding: EdgeInsets.all(8.sp),
-                            child: Column(
-                              children: currentSection.map((sectionName){
-                                List<Movie> filteredMovie=allMovies.where((movie)=>(movie.genres?? []).contains(sectionName)).toList();
-                                return Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(sectionName,style: textTheme.bodyMedium),
-                                    SizedBox(height: 12.h,),
-                                    SizedBox(height: 220.h,
-                                      child: ListView.separated(
-                                        scrollDirection:Axis.horizontal,
-
-                                          itemBuilder: (context,index){
-                                            return ClipRRect(
-                                              borderRadius: BorderRadius.circular(20.r),
-                                              child: Image.network(filteredMovie[index].mediumCoverImage??""),
-                                            );
-                                          },
-                                          separatorBuilder: (context,index)=>SizedBox(width: 10.w,),
-                                          itemCount: filteredMovie.length),
-
-                                    )
-                                  ],
-                                );
-                              }).toList()
-                            ),
-                          );
-
-
-                        }
-                        return SizedBox.shrink();
+                  BlocBuilder<MoviesListViewModel, MoviesListState>(
+                    builder: (context, state) {
+                      if (state is MoviesListLoading) {
+                        return const Center(
+                          child: CircularProgressIndicator(
+                            color: ColorsManager.white,
+                          ),
+                        );
                       }
-                  )
-                 
+                      if (state is MoviesListError) {
+                        return Text(
+                          state.errorMessage,
+                          style: TextStyle(color: ColorsManager.white),
+                        );
+                      }
+                      if (state is MoviesListLoadedSuccessfully) {
+                        final allMovies = state.movies;
+                        final currentSection = state.sections;
+                        return Padding(
+                          padding: EdgeInsets.all(8.sp),
+                          child: Column(
+                            children: currentSection.map((sectionName) {
+                              List<Movie> filteredMovie = allMovies
+                                  .where(
+                                    (movie) => (movie.genres ?? []).contains(
+                                      sectionName,
+                                    ),
+                                  )
+                                  .toList();
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    sectionName,
+                                    style: textTheme.bodyMedium,
+                                  ),
+                                  SizedBox(height: 12.h),
+                                  SizedBox(
+                                    height: 220.h,
+                                    child: ListView.separated(
+                                      scrollDirection: Axis.horizontal,
+
+                                      itemBuilder: (context, index) {
+                                        return ClipRRect(
+                                          borderRadius: BorderRadius.circular(
+                                            20.r,
+                                          ),
+                                          child: Image.network(
+                                            filteredMovie[index]
+                                                    .mediumCoverImage ??
+                                                "",
+                                          ),
+                                        );
+                                      },
+                                      separatorBuilder: (context, index) =>
+                                          SizedBox(width: 10.w),
+                                      itemCount: filteredMovie.length,
+                                    ),
+                                  ),
+                                ],
+                              );
+                            }).toList(),
+                          ),
+                        );
+                      }
+                      return SizedBox.shrink();
+                    },
+                  ),
                 ],
               ),
             ),

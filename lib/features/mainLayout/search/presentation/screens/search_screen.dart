@@ -29,9 +29,16 @@ class _MoviesSearchScreenState extends State<MoviesSearchScreen> {
             Padding(
               padding: const EdgeInsets.all(12),
               child: CustomTextField(
-                prefixIcon: Image.asset(ImageAssets.searchIcon),
+                prefixIcon: IconButton(
+                  onPressed: () {
+                    if (query.isNotEmpty) {
+                      context.read<MoviesListViewModel>().searchMovies(query);
+                    }
+                  },
+                  icon: Image.asset(ImageAssets.searchIcon),
+                ),
                 hint: "Search..",
-                onChanged: (value) {
+                onSubmit: (value) {
                   query = value;
                   if (value.isNotEmpty) {
                     context.read<MoviesListViewModel>().searchMovies(value);

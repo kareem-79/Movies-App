@@ -5,5 +5,4 @@ import 'package:movies/features/movie_details/data/models/movie_suggesions_respo
 abstract class MoviesDetailsRepositoryInterface{
   Future<Either<String,Movie>> getMovieDetails(int movieId);
   Future<Either<String,List<movie_suggestions.Movie>>> getMovieSuggestions(int movieId);
-
 }

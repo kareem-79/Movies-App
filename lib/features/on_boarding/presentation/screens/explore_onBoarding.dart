@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:movies/core/resources/routes_manager.dart';
 
-import '../../core/resources/assets_manager.dart';
-import '../../core/resources/colors_manager.dart';
-import '../../core/widget/custom_elevated_button.dart';
+import '../../../../core/prefs_manager/prefs_manager.dart';
+import '../../../../core/resources/assets_manager.dart';
+import '../../../../core/resources/colors_manager.dart';
+import '../../../../core/widget/custom_elevated_button.dart';
 
 class ExploreOnboarding extends StatelessWidget {
   const ExploreOnboarding({super.key});
@@ -40,6 +41,7 @@ class ExploreOnboarding extends StatelessWidget {
               SizedBox(height: 20.h),
               CustomElevatedButton(
                 onPressed: () {
+                  PrefsManager.saveEntering();
                   Navigator.pushReplacementNamed(
                     context,
                     RoutesManager.onboarding,
